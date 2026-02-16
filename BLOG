@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My English Learning Journey - SENA Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.8rem;
+            margin: 2rem 0 1rem 0;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .profile-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-info {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .profile-info p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .goals-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .goals-list li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #764ba2;
+            transition: transform 0.2s ease;
+        }
+
+        .goals-list li:hover {
+            transform: translateX(10px);
+        }
+
+        .goals-list li::before {
+            content: "🎯 ";
+            margin-right: 0.5rem;
+        }
+
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-card:hover {
+            transform: scale(1.05);
+        }
+
+        .skill-card h3 {
+            color: white;
+            margin: 1rem 0;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        /* Document Preview */
+        .document-preview {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+
+        .document-preview h4 {
+            color: #764ba2;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            section {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        .btn-download {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            margin: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-download:hover {
+            background: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#projects">Projects & Evidence</a></li>
+            <li><a href="#skills">Skills Developed</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero" id="home">
+        <h1>My English Learning Journey</h1>
+        <p>SENA Portfolio - Logistics Process Coordination Program</p>
+        <p style="margin-top: 1rem; font-size: 1.1rem;">Documenting my progress and achievements in English language learning</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Introduction Section -->
+        <section>
+            <h2>Introduction</h2>
+            <p style="font-size: 1.2rem; line-height: 1.8;">
+                Welcome to my English learning portfolio! My name is <strong>Jeisson Castillo</strong>, and I am 29 years old. 
+                I am currently a student in the <strong>Logistics Process Coordination program (3118344)</strong> at SENA, 
+                where I am training to become a technologist in logistics management.
+            </p>
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 1rem;">
+                This blog serves as a creative showcase of my English language learning evidence and progress. 
+                Through different activities such as videos, presentations, and written assignments, I demonstrate 
+                my continuous improvement in communication skills, vocabulary acquisition, and professional English competency.
+            </p>
+            <p style="font-size: 1.2rem; line-height: 1.8; margin-top: 1rem;">
+                <strong>Purpose:</strong> To present my work in an organized, attractive, and professional manner, 
+                showing my dedication to learning English and my development as a logistics professional.
+            </p>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-content">
+                <div>
+                    <img src="/mnt/user-data/uploads/WhatsApp_Image_2026-02-15_at_10_35_16_PM.jpeg" alt="Jeisson Castillo" class="profile-image">
+                </div>
+                <div class="profile-info">
+                    <h3>Personal Profile</h3>
+                    <p><strong>Name:</strong> Jeisson Steven Castillo Mosquera</p>
+                    <p><strong>Age:</strong> 29 years old</p>
+                    <p><strong>Program:</strong> Logistics Process Coordination (3118344) - SENA</p>
+                    <p><strong>Current Position:</strong> Working at DHL Express</p>
+                    
+                    <h3 style="margin-top: 2rem;">Interests & Hobbies</h3>
+                    <p>⚽ <strong>Football:</strong> I am passionate about football and enjoy both watching and playing the sport.</p>
+                    <p>✈️ <strong>Travel:</strong> I love traveling throughout Colombia, discovering new places and experiencing different cultures within my country.</p>
+                    
+                    <h3 style="margin-top: 2rem;">Professional & Personal Goals</h3>
+                    <ul class="goals-list">
+                        <li>Obtain a better professional position in the logistics field</li>
+                        <li>Build a family in the future</li>
+                        <li>Purchase my own car</li>
+                        <li>Travel to Cancún, Mexico</li>
+                        <li>Continue developing my English language skills</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects and Evidence Section -->
+        <section id="projects">
+            <h2>Projects & Evidence <span class="status-badge">Learning Portfolio</span></h2>
+            
+            <h3>📹 Video Presentation</h3>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">
+                This video showcases my oral communication skills in English, demonstrating my ability to 
+                express ideas clearly and confidently.
+            </p>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/kMBLI-XqPoA" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="projects-grid" style="margin-top: 3rem;">
+                
+                <!-- Family Presentation -->
+                <div class="project-card">
+                    <h3>👨‍👩‍👧 Family Presentation</h3>
+                    <p style="margin: 1rem 0;">
+                        A creative presentation about my family, introducing the important people in my life, 
+                        including my girlfriend Daniela and our pet Dory. This project demonstrates my ability 
+                        to use descriptive language and present personal information in English.
+                    </p>
+                    <div class="document-preview">
+                        <h4>Key Topics:</h4>
+                        <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                            <li>Personal relationships and family structure</li>
+                            <li>Physical and personality descriptions</li>
+                            <li>Hobbies and interests vocabulary</li>
+                            <li>Present tense usage and possessive forms</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 1rem; font-style: italic; color: #666;">
+                        📄 Document: Presentation about my family, girlfriend, and pet
+                    </p>
+                </div>
+
+                <!-- Logistics Program Brochure -->
+                <div class="project-card">
+                    <h3>📦 Logistics Program Brochure</h3>
+                    <p style="margin: 1rem 0;">
+                        An informative brochure about the SENA Logistics Process Coordination program. 
+                        This project showcases my technical English vocabulary and ability to explain 
+                        professional concepts clearly.
+                    </p>
+                    <div class="document-preview">
+                        <h4>Content Includes:</h4>
+                        <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                            <li>Program objectives and expectations</li>
+                            <li>Skills development (hard and soft skills)</li>
+                            <li>Career opportunities in logistics</li>
+                            <li>Contact information and references</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 1rem; font-style: italic; color: #666;">
+                        📄 Document: Professional brochure in English about my training program
+                    </p>
+                </div>
+
+                <!-- Cristiano Ronaldo Presentation -->
+                <div class="project-card">
+                    <h3>⚽ Cristiano Ronaldo Presentation</h3>
+                    <p style="margin: 1rem 0;">
+                        A comprehensive presentation about football legend Cristiano Ronaldo. This project 
+                        demonstrates my research skills, ability to organize information, and proficiency 
+                        in creating engaging presentations in English.
+                    </p>
+                    <div class="document-preview">
+                        <h4>Skills Demonstrated:</h4>
+                        <ul style="margin-left: 1.5rem; line-height: 1.8;">
+                            <li>Biographical narrative writing</li>
+                            <li>Sports-related vocabulary</li>
+                            <li>Past tense and present perfect usage</li>
+                            <li>Presentation design and organization</li>
+                        </ul>
+                    </div>
+                    <p style="margin-top: 1rem; font-style: italic; color: #666;">
+                        📄 Document: PowerPoint presentation about Cristiano Ronaldo's career
+                    </p>
+                </div>
+
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: #e8f5e9; border-radius: 10px; border-left: 5px solid #4CAF50;">
+                <h3 style="color: #2e7d32; margin-top: 0;">📚 All Evidence Available</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    All the documents mentioned above have been submitted as part of my SENA learning portfolio. 
+                    They represent different aspects of my English language development, from personal communication 
+                    to professional and technical content creation.
+                </p>
+            </div>
+        </section>
+
+        <!-- Skills Developed Section -->
+        <section id="skills">
+            <h2>Skills Developed Through English Learning</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">
+                Throughout my English learning journey at SENA, I have developed a comprehensive set of language 
+                skills that enhance my professional capabilities in the logistics field.
+            </p>
+            
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">💬</div>
+                    <h3>Communication</h3>
+                    <p>Ability to express ideas clearly and effectively in both written and oral formats. Essential for international business environments.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">📚</div>
+                    <h3>Vocabulary Expansion</h3>
+                    <p>Developed specialized vocabulary in logistics, supply chain management, and general professional contexts.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">👂</div>
+                    <h3>Listening Comprehension</h3>
+                    <p>Improved ability to understand spoken English in various contexts, including professional meetings and presentations.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🗣️</div>
+                    <h3>Speaking Fluency</h3>
+                    <p>Enhanced confidence and fluency in speaking English, crucial for customer service and international communication.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">✍️</div>
+                    <h3>Writing Skills</h3>
+                    <p>Developed professional writing capabilities for emails, reports, documentation, and formal correspondence.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎯</div>
+                    <h3>Professional Presentation</h3>
+                    <p>Ability to create and deliver effective presentations in English, organizing information logically and engagingly.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: #f3e5f5; border-radius: 10px; border-left: 5px solid #764ba2;">
+                <h3 style="color: #764ba2; margin-top: 0;">🎓 Impact on Professional Development</h3>
+                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1rem;">
+                    These English language skills directly support my career goals in logistics. In my current position 
+                    at DHL Express, and in my future career aspirations, English proficiency is essential for:
+                </p>
+                <ul style="margin-left: 2rem; font-size: 1.1rem; line-height: 1.8;">
+                    <li>Communicating with international clients and suppliers</li>
+                    <li>Understanding global logistics documentation and procedures</li>
+                    <li>Participating in international business meetings</li>
+                    <li>Advancing to higher positions with international responsibilities</li>
+                    <li>Working effectively in multicultural environments</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <p style="text-align: center; font-size: 1.1rem; margin-bottom: 2rem;">
+                Feel free to reach out if you have any questions about my learning journey or would like to 
+                connect professionally. I welcome feedback from instructors, evaluators, and fellow students.
+            </p>
+            
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name:</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your Email:</label>
+                        <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject:</label>
+                        <input type="text" id="subject" name="subject" required placeholder="What is your message about?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Write your message here..."></textarea>
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </div>
+                </form>
+
+                <div id="formResponse" style="margin-top: 1.5rem; padding: 1rem; border-radius: 8px; display: none;"></div>
+            </div>
+
+            <div style="margin-top: 3rem; text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                <h3 style="color: #667eea;">📍 Location</h3>
+                <p style="font-size: 1.1rem; margin: 1rem 0;">SENA - Centro de Comercio y Servicios</p>
+                <p style="font-size: 1.1rem;">Regional Cauca, Colombia</p>
+                
+                <h3 style="color: #667eea; margin-top: 2rem;">💼 Current Employer</h3>
+                <p style="font-size: 1.1rem;">DHL Express</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p style="font-size: 1.1rem; margin-bottom: 0.5rem;">
+            <strong>Jeisson Steven Castillo Mosquera</strong>
+        </p>
+        <p style="margin-bottom: 0.5rem;">
+            SENA - Logistics Process Coordination Program (3118344)
+        </p>
+        <p style="margin-bottom: 1rem;">
+            English Learning Portfolio - 2026
+        </p>
+        <p style="font-size: 0.9rem; opacity: 0.9;">
+            "Learning English opens doors to global opportunities in logistics and beyond"
+        </p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formResponse = document.getElementById('formResponse');
+            const name = document.getElementById('name').value;
+            
+            // Simulate form submission
+            formResponse.style.display = 'block';
+            formResponse.style.background = '#d4edda';
+            formResponse.style.color = '#155724';
+            formResponse.style.border = '1px solid #c3e6cb';
+            formResponse.innerHTML = `
+                <strong>✅ Thank you, ${name}!</strong><br>
+                Your message has been received. I will respond as soon as possible.
+            `;
+            
+            // Reset form
+            this.reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formResponse.style.display = 'none';
+            }, 5000);
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, .project-card, .skill-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
+
